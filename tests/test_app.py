@@ -25,7 +25,7 @@ def test_search_filter_and_skill_analytics(app, client):
         assert summary["job_count"] == 2
         assert summary["salary_median"] == 105000
         gap = skill_gap(session, ["python"])
-        assert gap[0]["known"] is True
+        assert any(x["skill"] == "python" and x["known"] for x in gap)
         assert any(x["skill"] == "mysql" and not x["known"] for x in gap)
 
 
