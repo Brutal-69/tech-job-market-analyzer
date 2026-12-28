@@ -11,6 +11,12 @@ def test_normalize_api_listing_and_skills():
     assert job["skills"] == ["mysql", "python"]
 
 
+def test_normalize_public_feed_company_name_field():
+    job = jobs.normalize({"id": 7, "title": "Python Engineer", "company_name": "Acme", "location": "Remote", "url": "https://example.test/7", "description": "Build Python services"}, "remotive")
+    assert job["company"] == "Acme"
+    assert job["external_id"] == "7"
+
+
 def test_normalize_rejects_incomplete_record():
     assert jobs.normalize({"title": "No URL", "company": "Acme"}, "x") is None
 

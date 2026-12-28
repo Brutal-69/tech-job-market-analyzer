@@ -41,7 +41,7 @@ def extract_skills(description):
 def normalize(raw, source):
     """Convert API/JSON-LD records to a single stable shape."""
     title = clean_text(raw.get("title") or raw.get("position") or raw.get("name"))
-    company_data = raw.get("company") or raw.get("hiringOrganization") or ""
+    company_data = raw.get("company") or raw.get("company_name") or raw.get("hiringOrganization") or ""
     company = clean_text(company_data.get("name") if isinstance(company_data, dict) else company_data)
     location_data = raw.get("location") or raw.get("candidate_required_location") or ""
     if isinstance(location_data, dict):
